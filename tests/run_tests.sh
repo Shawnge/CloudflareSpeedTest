@@ -41,7 +41,7 @@ assert_not_contains() { # <name> <haystack> <needle>
 }
 
 # 调用 publish.sh convert。REGIONS 用 env 显式传入，避免用例之间互相串味。
-# 传空串时 publish.sh 内部的 ${VAR:=默认值} 会补上默认值。
+# 空串表示不按地区筛选；需要筛选的用例显式传入地区列表。
 convert() { # <csv> <out> [REGIONS]
     env REGIONS="${3:-}" \
         sh "$REPO/publish.sh" convert "$1" "$2" 2>"$TMP/err"
@@ -315,7 +315,7 @@ row "$d/in.csv" 3.3.3.3 33.00 N/A
 row "$d/in.csv" 4.4.4.4 44.00 ""       # 空
 row "$d/in.csv" 5.5.5.5 55.00 HKG      # 唯一有效
 rc=0
-convert "$d/in.csv" "$d/out.txt" || rc=$?
+convert "$d/in.csv" "$d/out.txt" HKG || rc=$?
 assert_eq test_non_iata_colo_dropped "$(cat "$d/out.txt")" '5.5.5.5#🇭🇰优选HKG-55.00ms'
 assert_eq test_non_iata_colo_dropped_exit_code "$rc" "0"
 
