@@ -10,10 +10,3 @@
 104.18.225.179#🇺🇸优选SJC-161.75ms
 104.17.74.130#🇺🇸优选SJC-166.98ms
 104.16.95.92#🇺🇸优选SJC-166.16ms
-lb1.nishuonishuo.ccwu.cc#优选lb1
-lb2.nishuonishuo.ccwu.cc#优选lb2
-lb3.nishuonishuo.ccwu.cc#优选lb3
-lb4.nishuonishuo.ccwu.cc#优选lb4
-lb5.nishuonishuo.ccwu.cc#优选lb5
-lb6.nishuonishuo.ccwu.cc#优选lb6
-lb7.nishuonishuo.ccwu.cc#优选lb7
