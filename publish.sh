@@ -18,7 +18,7 @@
 # 安全：token 只经 Authorization 请求头传递，绝不打印、绝不写入文件、绝不进命令行参数。
 set -eu
 
-: "${REGIONS:=HKG,NRT,SIN,SJC,LAX}"
+: "${REGIONS:=}"
 : "${GITHUB_TOKEN:=}"
 : "${GITHUB_REPO:=Shawnge/CloudflareSpeedTest}"
 : "${GITHUB_BRANCH:=master}"
@@ -134,15 +134,18 @@ convert() {
             sub(/\r$/, "")
             if (FNR == 1) next
             if ($7 == "" || $7 == "N/A") next
-            if (!($7 in allow)) next
+            if (R != "" && !($7 in allow)) next
             printf "%s\t%s\t%s\n", $7, $5, $1
         }
     ' "$csv" \
         | LC_ALL=C sort -t"$TAB" -k2,2g \
         | LC_ALL=C awk -F"$TAB" -v R="$REGIONS" '
             BEGIN { n = split(R, order, ",") }
-            { buf[$1] = buf[$1] $0 "\n" }
-            END { for (i = 1; i <= n; i++) printf "%s", buf[order[i]] }
+            {
+                if (R == "") { print; next }
+                buf[$1] = buf[$1] $0 "\n"
+            }
+            END { if (R != "") for (i = 1; i <= n; i++) printf "%s", buf[order[i]] }
         ' \
         | while IFS="$TAB" read -r region delay ip; do
             flag=$(region_flag "$region")

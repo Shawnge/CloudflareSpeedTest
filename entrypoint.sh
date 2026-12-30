@@ -39,7 +39,7 @@ CRON_SCHEDULE=${CRON_SCHEDULE-0 4 * * *}
 : "${CFST_DN:=}"
 : "${CFST_SL:=}"
 REGIONS=$(printf '%s' "${REGIONS-}" | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]')
-: "${REGIONS:=HKG,NRT,SIN,SJC,LAX}"
+: "${REGIONS:=}"
 export REGIONS
 
 CFST_DIR=$(dirname "$CFST_BIN")
